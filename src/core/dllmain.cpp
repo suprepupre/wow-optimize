@@ -9102,6 +9102,7 @@ static DWORD WINAPI MainThread(LPVOID param) {
     CollisionSweptBsp::Init();
     CollisionFrustumBsp::Init();
     CollisionSweptTri::Init();
+    TerrainChunkSort::Init();
     SceneEntityCollect::Init();
     M2BatchCmpSkin::Init();
     CollisionBspLeaf::Init();
@@ -12232,6 +12233,11 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved) {
             CollisionSweptBsp::Shutdown();
             CollisionFrustumBsp::Shutdown();
             CollisionSweptTri::Shutdown();
+            TerrainChunkSort::Shutdown();
+            CollisionBspLeaf::Shutdown();
+            CollisionSweptLeaf::Shutdown();
+            CollisionSegmentBsp::Shutdown();
+            CollisionSegmentLeaf::Shutdown();
             SceneEntityCollect::Shutdown();
             M2BatchCmpSkin::Shutdown();
             CollisionPolyClip::Shutdown();
