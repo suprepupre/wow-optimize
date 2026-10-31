@@ -169,6 +169,16 @@ bool Init() {
         Log("[NetAddonCoalescer] SendAddonMessage prologue mismatch at 0x%08X; outgoing throttle disabled.", kSendAddonMessageTarget);
     }
 
+    // Pre-resolve CHAT_MSG_ADDON event ID
+    for (int i = 0; i < 1000; ++i) {
+        const char* name = GetEventName(i);
+        if (name && std::strcmp(name, "CHAT_MSG_ADDON") == 0) {
+            s_addonEventId = i;
+            Log("[NetAddonCoalescer] Pre-resolved CHAT_MSG_ADDON event ID: %d", s_addonEventId);
+            break;
+        }
+    }
+
     g_active.store(true, std::memory_order_relaxed);
     Log("[NetAddonCoalescer] Active - Incoming and outgoing addon message coalescing enabled.");
     return true;
@@ -230,15 +240,17 @@ bool TryQueueIncoming(int eventId, const char* format, void* vaStart) {
     uint32_t hash = Fnv1a(prefix);
     hash = Fnv1a(text, hash);
     if (chan) hash = Fnv1a(chan, hash);
+    if (sender) hash = Fnv1a(sender, hash);
 
     AcquireSRWLockExclusive(&g_queueLock);
 
-    // Frame-scoped duplicate check
+    // Frame-scoped duplicate check: requires identical prefix, text, channel, AND sender
     for (int i = 0; i < g_queueCount; ++i) {
         const QueuedAddonMessage& q = g_queue[i];
         if (q.textHash == hash &&
             std::strcmp(q.channel, chan ? chan : "") == 0 &&
             std::strcmp(q.prefix, prefix) == 0 &&
+            std::strcmp(q.sender, sender ? sender : "") == 0 &&
             std::strcmp(q.text, text) == 0)
         {
             ReleaseSRWLockExclusive(&g_queueLock);

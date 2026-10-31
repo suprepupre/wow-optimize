@@ -653,7 +653,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
             WritePrivateProfileStringA("Combat_Net", "CombatLogParser", "0", iniPath.c_str());
             WritePrivateProfileStringA("Combat_Net", "CombatLogIncremental", "0", iniPath.c_str());
             WritePrivateProfileStringA("Combat_Net", "EventCoalescer", "0", iniPath.c_str());
-            WritePrivateProfileStringA("Combat_Net", "NetAddonCoalescer", "0", iniPath.c_str());  // #42: hides buffs/countdowns — off by default
+            WritePrivateProfileStringA("Combat_Net", "NetAddonCoalescer", "1", iniPath.c_str());  // Addon message frame-boundary coalescing & deduplication
             WritePrivateProfileStringA("Combat_Net", "SavedVarsSerializer", "0", iniPath.c_str());
             WritePrivateProfileStringA("Combat_Net", "SavedVarsAsync", "0", iniPath.c_str());
             WritePrivateProfileStringA("Combat_Net", "SavedVarsPretoken", "0", iniPath.c_str());
@@ -808,7 +808,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptCombatLogParser     = GetPrivateProfileIntA("Combat_Net", "CombatLogParser", 0, iniPath.c_str()) != 0;
         g_settings.OptCombatLogIncremental = GetPrivateProfileIntA("Combat_Net", "CombatLogIncremental", 0, iniPath.c_str()) != 0;
         g_settings.OptEventCoalescer      = GetPrivateProfileIntA("Combat_Net", "EventCoalescer", 0, iniPath.c_str()) != 0;
-        g_settings.OptNetAddonCoalescer   = GetPrivateProfileIntA("Combat_Net", "NetAddonCoalescer", 0, iniPath.c_str()) != 0;
+        g_settings.OptNetAddonCoalescer   = GetPrivateProfileIntA("Combat_Net", "NetAddonCoalescer", 1, iniPath.c_str()) != 0;
         // Back to 0. Both modules are inert - see the notes in config.h - so a 1
         // here only makes the config dump read as though something is running.
         g_settings.OptSavedVarsAsync      = GetPrivateProfileIntA("Combat_Net", "SavedVarsAsync", 0, iniPath.c_str()) != 0;
@@ -1004,10 +1004,10 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptParticleQuad         = GetPrivateProfileIntA("Graphics_Sound", "ParticleQuad", 0, iniPath.c_str()) != 0;
         g_settings.OptDetailDoodadVertices = GetPrivateProfileIntA("Graphics_Sound", "DetailDoodadVertices", 0, iniPath.c_str()) != 0;
         g_settings.OptM2ShadowBatchFast    = GetPrivateProfileIntA("Graphics_Sound", "M2ShadowBatchFast", 0, iniPath.c_str()) != 0;
-        g_settings.OptParallelParticles    = GetPrivateProfileIntA("Graphics_Sound", "ParallelParticles", 0, iniPath.c_str()) != 0;
-        g_settings.OptM2ParallelRoots      = GetPrivateProfileIntA("Graphics_Sound", "M2ParallelRoots", 0, iniPath.c_str()) != 0;
+        g_settings.OptParallelParticles    = GetPrivateProfileIntA("Graphics_Sound", "ParallelParticles", 1, iniPath.c_str()) != 0;
+        g_settings.OptM2ParallelRoots      = GetPrivateProfileIntA("Graphics_Sound", "M2ParallelRoots", 1, iniPath.c_str()) != 0;
         g_settings.OptM2ParallelChildren   = GetPrivateProfileIntA("Graphics_Sound", "M2ParallelChildren", 1, iniPath.c_str()) != 0;
-        g_settings.OptNameplateParallel    = GetPrivateProfileIntA("Graphics_Sound", "NameplateParallel", 0, iniPath.c_str()) != 0;
+        g_settings.OptNameplateParallel    = GetPrivateProfileIntA("Graphics_Sound", "NameplateParallel", 1, iniPath.c_str()) != 0;
         g_settings.OptGrassParallel        = GetPrivateProfileIntA("Graphics_Sound", "GrassParallel", 0, iniPath.c_str()) != 0;
         g_settings.OptTerrainVertexFast    = GetPrivateProfileIntA("Graphics_Sound", "TerrainVertexFast", 0, iniPath.c_str()) != 0;
         g_settings.OptParticleFillFast     = GetPrivateProfileIntA("Graphics_Sound", "ParticleFillFast", 0, iniPath.c_str()) != 0;

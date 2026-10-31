@@ -206,7 +206,7 @@ namespace Config {
         bool OptCombatLogParser = false;
         bool OptCombatLogIncremental = false;
         bool OptEventCoalescer = false;
-        bool OptNetAddonCoalescer = false;
+        bool OptNetAddonCoalescer = true;
         // Off, and equally inert: InstallSavedVarsAsync is a three-line stub that
         // logs "Bypassed for stability" and returns true, and its Shutdown is a
         // no-op. Nothing writes SavedVariables off the main thread here.
@@ -732,10 +732,10 @@ namespace Config {
         bool OptParticleQuad = false;
         bool OptDetailDoodadVertices = false;
         bool OptM2ShadowBatchFast = false;
-        bool OptParallelParticles = false;
-        bool OptM2ParallelRoots = false;
+        bool OptParallelParticles = true;
+        bool OptM2ParallelRoots = true;
         bool OptM2ParallelChildren = true;
-        bool OptNameplateParallel = false;
+        bool OptNameplateParallel = true;
         bool OptGrassParallel = false;
         bool OptTerrainVertexFast = false;
         bool OptParticleFillFast = false;

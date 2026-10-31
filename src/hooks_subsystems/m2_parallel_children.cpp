@@ -319,10 +319,10 @@ bool Init() {
         return false;
     }
 
-    if (MH_CreateHook((void*)kTargetFn, (void*)Hooked_AnimateAttachmentsMT,
-                      (void**)&orig_AnimateAttachmentsMT) != MH_OK ||
+    if (WineSafe_CreateHook((void*)kTargetFn, (void*)Hooked_AnimateAttachmentsMT,
+                            (void**)&orig_AnimateAttachmentsMT) != MH_OK ||
         MH_EnableHook((void*)kTargetFn) != MH_OK) {
-        Log("[M2ParallelChildren] NOT hooked: MinHook failed at 0x%08X.", (unsigned)kTargetFn);
+        Log("[M2ParallelChildren] NOT hooked: WineSafe_CreateHook failed at 0x%08X.", (unsigned)kTargetFn);
         Shutdown();
         return false;
     }
