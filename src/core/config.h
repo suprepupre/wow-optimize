@@ -539,7 +539,7 @@ namespace Config {
         // Generic engine heapsort acceleration: replaces the textbook heapsort
         // in sub_83DCF0 with a hybrid Introsort (Insertion Sort for N <= 24,
         // Median-of-3 QuickSort for N > 24 with depth-bounded heapsort fallback).
-        bool OptSMemSortFast = false;
+        bool OptSMemSortFast = true;
         // The collision polygon clip: answers the two decisions the client makes
         // after its distance pass and leaves a real clip to the client. Checked
         // against the client per call before it takes over; opt-in until run.
@@ -667,7 +667,7 @@ namespace Config {
         // in the index buffer, with no state change between them, as one
         // call. A renderer change: it holds a draw so the next one can join
         // it. Experimental, off by default.
-        bool OptDrawMerge = false;
+        bool OptDrawMerge = true;
         // Replaces the two sixteen-float matrix slot copies in sub_82F0F0
         // with four SSE2 moves each. No arithmetic, so the bytes written are
         // the bytes read.
@@ -764,14 +764,14 @@ namespace Config {
         bool OptCollisionBoxTri = false;
         bool OptM2RayHitSort = true;
         bool OptTerrainPointOutcode = true;
-        bool OptCollisionBspTraverse = false;
+        bool OptCollisionBspTraverse = true;
         bool OptSceneLightGrid = false;
         bool OptCollisionSweptBsp = false;
         bool OptTerrainChunkSort = false;
         bool OptCollisionFrustumBsp = false;
         bool OptCollisionSweptTri = false;
-        bool OptSceneEntityCollect = false;
-        bool OptM2BatchCmpSkin = false;
+        bool OptSceneEntityCollect = true;
+        bool OptM2BatchCmpSkin = true;
         bool OptCollisionBspLeaf = false;
         bool OptCollisionSweptLeaf = false;
         bool OptCollisionSegmentBsp = false;
@@ -787,12 +787,12 @@ namespace Config {
         bool OptSplineInterpFast = false;
         bool OptPlaneFromPointsFast = false;
         bool OptMatrixAdjugateFast = false;
-        bool OptSplineSegLengthFast = false;
-        bool OptMapObjQueryFast = false;
-        bool OptLuaTableTraverseFast = false;
-        bool OptLuaGCSweeplistFast = false;
+        bool OptSplineSegLengthFast = true;
+        bool OptMapObjQueryFast = true;
+        bool OptLuaTableTraverseFast = true;
+        bool OptLuaGCSweeplistFast = true;
         bool OptUIFrameLevelFast = false;
-        bool OptAsyncTimeFast = false;
+        bool OptAsyncTimeFast = true;
         bool OptUIAnimUpdateFast = false;
         bool OptGxDeviceTextureFast = false;
         bool OptUIRenderCoordFast = false;
@@ -809,25 +809,25 @@ namespace Config {
         bool OptM2ParticleEmitterMatrixFast = false;
         bool OptUIStrataOcclusionFast = false;
         bool OptSplineDerivFast = false;
-        bool OptM2SkinningFast = false;
-        bool OptM2Skinning40BFast = false;
-        bool OptDistanceFast = false;
-        bool OptTransformDirectionFast = false;
-        bool OptM2BoneBlendFast = false;
-        bool OptTrigApproxFast = false;
-        bool OptGxBlitFast = false;
-        bool OptInsideFrustumFast = false;
-        bool OptAaBoxOpsFast = false;
-        bool OptM2LightingMatchFast = false;
-        bool OptCameraNearestCornerFast = false;
-        bool OptMatrixDeterminantFast = false;
-        bool OptRectOpsFast = false;
-        bool OptAaSphereOpsFast = false;
-        bool OptVectorRayOpsFast = false;
-        bool OptMat33QuatOpsFast = false;
-        bool OptAaBoxMultiOpsFast = false;
-        bool OptMat44AffineOpsFast = false;
-        bool OptTerrainChunkIntersectFast = false;
+        bool OptM2SkinningFast = true;
+        bool OptM2Skinning40BFast = true;
+        bool OptDistanceFast = true;
+        bool OptTransformDirectionFast = true;
+        bool OptM2BoneBlendFast = true;
+        bool OptTrigApproxFast = true;
+        bool OptGxBlitFast = true;
+        bool OptInsideFrustumFast = true;
+        bool OptAaBoxOpsFast = true;
+        bool OptM2LightingMatchFast = true;
+        bool OptCameraNearestCornerFast = true;
+        bool OptMatrixDeterminantFast = true;
+        bool OptRectOpsFast = true;
+        bool OptAaSphereOpsFast = true;
+        bool OptVectorRayOpsFast = true;
+        bool OptMat33QuatOpsFast = true;
+        bool OptAaBoxMultiOpsFast = true;
+        bool OptMat44AffineOpsFast = true;
+        bool OptTerrainChunkIntersectFast = true;
         bool OptCollisionClipVertsBox = true;
         bool OptTerrainAlphaUnpackFast = true;
         bool OptSplineCatmullRomFast = true;
