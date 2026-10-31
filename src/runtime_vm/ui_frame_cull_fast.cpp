@@ -58,20 +58,31 @@ void __fastcall Hooked_OnLayerUpdate(void* self, void* dummy_edx, float elapsedS
         return;
     }
 
-    uint32_t luaRef = *reinterpret_cast<uint32_t*>((char*)self + 0x144);
-    if (luaRef == 0) {
-        void* regions = *reinterpret_cast<void**>((char*)self + 0x214);
-        void* animGroups = *reinterpret_cast<void**>((char*)self + 0x6C);
+    uint32_t* p = reinterpret_cast<uint32_t*>(self);
 
-        if (!regions && !animGroups) {
-            // Inert static frame with no scripts, regions, or animations
-            g_culledEmpty++;
-            return;
-        }
+    // If the frame has an active Lua OnUpdate script or child regions,
+    // execute the original full client logic.
+    uint32_t scriptRef = p[81]; // 0x144: m_onUpdate.m_luaRef
+    uint32_t regions   = p[133]; // 0x214: m_regions list head
+    if (scriptRef != 0 || ((regions & 1) == 0 && regions != 0)) {
+        g_dispatched++;
+        orig_OnLayerUpdate(self, dummy_edx, elapsedSec);
+        return;
     }
 
-    g_dispatched++;
-    orig_OnLayerUpdate(self, dummy_edx, elapsedSec);
+    // Fast path for frames without scripts and without regions:
+    // CRITICAL: We MUST invoke vtable[10] and vtable[11] on self!
+    // Derived frames (CSimpleStatusBar, CSimpleScrollFrame, CSimpleModel, etc.)
+    // update their geometry, model animations, and visual textures in vtable[10]/[11].
+    // Calling them directly bypasses the empty region list traversals in sub_490770
+    // while completely preventing UI disappearance.
+    g_culledEmpty++;
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
+    typedef void (__thiscall* VTable10_fn)(void*);
+    typedef void (__thiscall* VTable11_fn)(void*, float);
+
+    reinterpret_cast<VTable10_fn>(vtable[10])(self);
+    reinterpret_cast<VTable11_fn>(vtable[11])(self, elapsedSec);
 }
 
 } // namespace

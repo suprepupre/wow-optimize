@@ -10,6 +10,7 @@ namespace LuaMemPoolFast {
 
 bool Init();
 void LogStats();
+void Shutdown();
 
 // Told by the free hook in lua_pool_fast that a block has gone back into chunk
 // `index` of pool `pool`, so the hint can drop to it.

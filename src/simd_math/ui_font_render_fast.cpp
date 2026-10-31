@@ -60,7 +60,7 @@ typedef int32_t (__fastcall *InitializeFn)(void* self, void* dummy_edx,
                                            float fontHeight, const float* position,
                                            float blockWidth, float blockHeight,
                                            void* face, const char* text,
-                                           int vertJust, int horzJust,
+                                           int horzJust, int vertJust,
                                            float spacing, uint32_t flags,
                                            const uint32_t* color, float scale);
 InitializeFn g_orig = nullptr;
@@ -80,7 +80,7 @@ constexpr uint32_t kResampleMask = 127;
 
 static int32_t Fast_Initialize(void* self, float fontHeight, const float* position,
                                float blockWidth, float blockHeight, void* face,
-                               const char* text, int vertJust, int horzJust,
+                               const char* text, int horzJust, int vertJust,
                                float spacing, uint32_t flags, const uint32_t* color,
                                float scale) {
     uint8_t* p = (uint8_t*)self;
@@ -118,8 +118,8 @@ static int32_t Fast_Initialize(void* self, float fontHeight, const float* positi
         *(float*)(p + 0x28) = position[2];
     }
 
-    *(int32_t*)(p + 0x54) = horzJust;
-    *(int32_t*)(p + 0x50) = vertJust;
+    *(int32_t*)(p + 0x50) = horzJust;
+    *(int32_t*)(p + 0x54) = vertJust;
     *(uint32_t*)(p + 0x5C) = flags;
     if (color) {
         *(uint32_t*)(p + 0x2C) = *color;
@@ -150,23 +150,23 @@ int32_t __fastcall Hooked_Initialize(void* self, void* dummy_edx,
                                      float fontHeight, const float* position,
                                      float blockWidth, float blockHeight,
                                      void* face, const char* text,
-                                     int vertJust, int horzJust,
+                                     int horzJust, int vertJust,
                                      float spacing, uint32_t flags,
                                      const uint32_t* color, float scale) {
     ++g_calls;
     if (g_dead || !self) {
         return g_orig(self, dummy_edx, fontHeight, position, blockWidth, blockHeight,
-                      face, text, vertJust, horzJust, spacing, flags, color, scale);
+                      face, text, horzJust, vertJust, spacing, flags, color, scale);
     }
 
     if (g_abSubject && AbTest::StandAside()) {
         ++g_control;
         return g_orig(self, dummy_edx, fontHeight, position, blockWidth, blockHeight,
-                      face, text, vertJust, horzJust, spacing, flags, color, scale);
+                      face, text, horzJust, vertJust, spacing, flags, color, scale);
     }
 
     int32_t res = Fast_Initialize(self, fontHeight, position, blockWidth, blockHeight,
-                                  face, text, vertJust, horzJust, spacing, flags, color, scale);
+                                  face, text, horzJust, vertJust, spacing, flags, color, scale);
     ++g_fast;
     return res;
 }

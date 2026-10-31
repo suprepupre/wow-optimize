@@ -125,8 +125,17 @@ static void Fast_IFrameArclength(void* self, float t, float* frame) {
 
     const uint32_t splineMode = *(const uint32_t*)(p + 0x1C0);
     if (splineMode) {
+        // sub_4C3A70 requires a 4x4 float matrix with 16-byte stride (expanded via sub_4C3680).
+        // Passing kCatmullRomDer1Ptr (4x3 stride-12) directly causes misalignment across rows 1..3.
+        float mat4[16];
+        const float* src = (const float*)kCatmullRomDer1Ptr;
+        mat4[0]  = src[0];  mat4[1]  = src[1];  mat4[2]  = src[2];  mat4[3]  = 0.0f;
+        mat4[4]  = src[3];  mat4[5]  = src[4];  mat4[6]  = src[5];  mat4[7]  = 0.0f;
+        mat4[8]  = src[6];  mat4[9]  = src[7];  mat4[10] = src[8];  mat4[11] = 0.0f;
+        mat4[12] = src[9];  mat4[13] = src[10]; mat4[14] = src[11]; mat4[15] = 1.0f;
+
         float vel[3] = { 0.0f, 0.0f, 0.0f };
-        ((EvaluateDer1Fn)kEvaluateDer1Fn)(self, seg, segT, (const void*)kCatmullRomDer1Ptr, vel);
+        ((EvaluateDer1Fn)kEvaluateDer1Fn)(self, seg, segT, mat4, vel);
 
         const float velSq = vel[2] * vel[2] + vel[1] * vel[1] + vel[0] * vel[0];
         if (velSq > 0.000099999997f) {
@@ -136,14 +145,14 @@ static void Fast_IFrameArclength(void* self, float t, float* frame) {
             vel[2] *= inv;
 
             const float dot = vel[2] * dirZ + vel[1] * dirY + vel[0] * dirX;
-            if (dot < 0.5f) {
-                frame[0] = dirX;
-                frame[1] = dirY;
-                frame[2] = dirZ;
-            } else {
+            if (dot >= 0.5f) {
                 frame[0] = vel[0];
                 frame[1] = vel[1];
                 frame[2] = vel[2];
+            } else {
+                frame[0] = dirX;
+                frame[1] = dirY;
+                frame[2] = dirZ;
             }
         } else {
             frame[0] = dirX;

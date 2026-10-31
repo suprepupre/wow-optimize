@@ -38,7 +38,14 @@ const unsigned char kExpectedPrologue[10] = {
 
 typedef void (__fastcall* IRsSync_fn)(void* device, void* dummy_edx, int force);
 typedef void (__fastcall* IRsForceUpdate_fn)(void* device, void* dummy_edx);
-typedef void (__fastcall* SendToHw_fn)(void* device, void* dummy_edx, uint32_t which);
+
+__forceinline void CallSendToHw(void* device, void* fnAddr, uint32_t which) {
+    __asm {
+        mov ecx, device
+        push which
+        call fnAddr
+    }
+}
 
 static IRsSync_fn orig_IRsSync = nullptr;
 
@@ -83,7 +90,7 @@ void __fastcall Hooked_IRsSync(void* device, void* dummy_edx, int force) {
     }
 
     void** vtable = *reinterpret_cast<void***>(device);
-    auto sendToHw = reinterpret_cast<SendToHw_fn>(vtable[1]);
+    void* sendToHwFn = vtable[1];
 
     for (uint32_t i = count; i > 0; --i) {
         uint32_t which = dirtyArray[i - 1];
@@ -100,7 +107,7 @@ void __fastcall Hooked_IRsSync(void* device, void* dummy_edx, int force) {
             int mask = _mm_movemask_epi8(eq);
 
             if (mask != 0xFFFF) {
-                sendToHw(device, nullptr, which);
+                CallSendToHw(device, sendToHwFn, which);
                 g_statesUpdated++;
             }
         }

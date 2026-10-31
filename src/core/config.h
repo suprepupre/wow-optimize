@@ -355,7 +355,7 @@ namespace Config {
         // CPU-bound profile at 4.29% of executing time, with 2.3 million
         // allocations in six minutes. Opt-in until a log shows the search is
         // really where that time goes - the counters it adds answer that.
-        bool OptLuaMemPoolFast = false;
+        bool OptLuaMemPoolFast = true;
         // Removes a per-vertex call from the UI batcher and the particle vertex
         // filler. The call resolved to a fixed offset from a global whose value
         // cannot change between two vertices of a batch; together those two
@@ -496,7 +496,7 @@ namespace Config {
         // become two packed compares and one movemask. No arithmetic in it at
         // all, so bit-exact rather than close. Opt-in, and it checks itself
         // against the client before it stops calling it.
-        bool OptAabbOverlap = false;
+        bool OptAabbOverlap = true;
         bool OptAngleNormalizeFast = true;
         bool OptRayBoundingBoxFast = true;
         // Bounding box transformation (sub_7F9430 and sub_7F93D0), evaluated
@@ -719,8 +719,8 @@ namespace Config {
 
         // 5 Colossal Engine Optimizations
         bool OptCollisionRayVerts = true;
-        bool OptFmodParamEq = false;
-        bool OptUIRectSubdivide = false;
+        bool OptFmodParamEq = true;
+        bool OptUIRectSubdivide = true;
         bool OptSceneVisTraverse = true;
         bool OptParticlePhysics = false;
         bool OptCollisionResetVisited = true;
@@ -830,14 +830,14 @@ namespace Config {
         bool OptTerrainChunkIntersectFast = true;
         bool OptCollisionClipVertsBox = true;
         bool OptTerrainAlphaUnpackFast = true;
-        bool OptSplineCatmullRomFast = false;
-        bool OptUIFontRenderFast = false;
+        bool OptSplineCatmullRomFast = true;
+        bool OptUIFontRenderFast = true;
         bool OptScriptEventsFast = true;
-        bool OptGxStateSyncFast = false;
+        bool OptGxStateSyncFast = true;
         bool OptCollisionBspRejectFast = true;
         bool OptM2SkinningSse2Fast = true;
         bool OptAnimLodFast = true;
-        bool OptUIFrameCullFast = false;
+        bool OptUIFrameCullFast = true;
         bool OptTextureStreamFast = true;
         bool OptHeapSizeFast = true;
         bool OptMpqInflateFast = false;

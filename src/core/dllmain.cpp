@@ -12319,6 +12319,8 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved) {
             CollisionRayVerts::Shutdown();
             FmodParamEq::Shutdown();
             UIRectSubdivide::Shutdown();
+            AabbOverlap::Shutdown();
+            LuaMemPoolFast::Shutdown();
             SceneVisTraverse::Shutdown();
             ParticlePhysics::Shutdown();
             CollisionResetVisited::Shutdown();

@@ -388,4 +388,11 @@ void LogStats() {
     }
 }
 
+void Shutdown() {
+    if (g_installed) {
+        MH_DisableHook((void*)kPoolAlloc);
+        g_installed = false;
+    }
+}
+
 } // namespace LuaMemPoolFast
