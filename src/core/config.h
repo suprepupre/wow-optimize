@@ -188,7 +188,7 @@ namespace Config {
         bool OptFontMetricsFast = false;
         bool OptModuleHandleCache = false;
         bool OptFrameScriptDispatch = false;
-        bool OptLuaNumConvFast = false;
+        bool OptLuaNumConvFast = true;
         bool OptLuaOpcache = false;
         bool OptLuaGcCoalesce = false;
         bool OptLuaGetTimeFast = false;
@@ -382,7 +382,7 @@ namespace Config {
         // the client's Lua compiler and nothing in a default install touched
         // any of it. A stale Proto is refused by its own fingerprint rather
         // than handed back, and a state swap drops everything.
-        bool OptLuaProtoCache = false;
+        bool OptLuaProtoCache = true;
         // The client's Lua interpreter, transcribed, with the string-key table
         // lookup inlined. Off: it is the function every line of Lua runs through.
         bool OptLuaVmFast = false;
