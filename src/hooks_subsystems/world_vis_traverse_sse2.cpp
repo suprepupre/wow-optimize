@@ -80,10 +80,12 @@ struct GridBounds {
 // Custom __usercall callee at sub_7BB460: eax = queryAABB, esi = outBounds[4]
 static inline void Call_CoordConvert(const float* queryAABB, GridBounds* outBounds) {
     __asm {
+        push esi
         mov eax, queryAABB
         mov esi, outBounds
         mov edx, 0x007BB460
         call edx
+        pop esi
     }
 }
 

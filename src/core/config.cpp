@@ -910,7 +910,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptAngleNormalizeFast  = GetPrivateProfileIntA("SimdMath", "AngleNormalizeFast", 1, iniPath.c_str()) != 0;
         g_settings.OptRayBoundingBoxFast  = GetPrivateProfileIntA("SimdMath", "RayBoundingBoxFast", 1, iniPath.c_str()) != 0;
         g_settings.OptAabbTransform       = GetPrivateProfileIntA("Graphics_Sound", "AabbTransform", 1, iniPath.c_str()) != 0;
-        g_settings.OptColorUnpack         = GetPrivateProfileIntA("Graphics_Sound", "ColorUnpack", 0, iniPath.c_str()) != 0;
+        g_settings.OptColorUnpack         = GetPrivateProfileIntA("Graphics_Sound", "ColorUnpack", 1, iniPath.c_str()) != 0;
         g_settings.OptAnimQuatUnpack      = GetPrivateProfileIntA("Graphics_Sound", "AnimQuatUnpack", 1, iniPath.c_str()) != 0;
         g_settings.OptLuaPoolFast     = GetPrivateProfileIntA("UI_Lua", "LuaPoolFast", 1, iniPath.c_str()) != 0;
         g_settings.OptAnimVec3Track   = GetPrivateProfileIntA("Graphics_Sound", "AnimVec3Track", 1, iniPath.c_str()) != 0;
@@ -919,10 +919,10 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptSMemSortFast    = GetPrivateProfileIntA("Graphics_Sound", "SMemSortFast", 1, iniPath.c_str()) != 0;
         g_settings.OptCollisionPolyClip = GetPrivateProfileIntA("Graphics_Sound", "CollisionPolyClip", 1, iniPath.c_str()) != 0;
         g_settings.OptSkyTextureReuse  = GetPrivateProfileIntA("Graphics_Sound", "SkyTextureReuse", 0, iniPath.c_str()) != 0;
-        g_settings.OptWorldVisTraverse = GetPrivateProfileIntA("Graphics_Sound", "WorldVisTraverse", 0, iniPath.c_str()) != 0;
+        g_settings.OptWorldVisTraverse = GetPrivateProfileIntA("Graphics_Sound", "WorldVisTraverse", 1, iniPath.c_str()) != 0;
         g_settings.OptUIStrataOpt     = GetPrivateProfileIntA("UI_Lua", "UIStrataOpt", 0, iniPath.c_str()) != 0;
         g_settings.OptParticleTrackEval = GetPrivateProfileIntA("Graphics_Sound", "ParticleTrackEval", 1, iniPath.c_str()) != 0;
-        g_settings.OptShaderConstDedup = GetPrivateProfileIntA("Graphics_Sound", "ShaderConstDedup", 0, iniPath.c_str()) != 0;
+        g_settings.OptShaderConstDedup = GetPrivateProfileIntA("Graphics_Sound", "ShaderConstDedup", 1, iniPath.c_str()) != 0;
         g_settings.OptBatchColourConvert = GetPrivateProfileIntA("Graphics_Sound", "BatchColourConvert", 1, iniPath.c_str()) != 0;
         g_settings.OptFloorSplit      = GetPrivateProfileIntA("Graphics_Sound", "FloorSplit", 1, iniPath.c_str()) != 0;
         g_settings.OptSkyCloudTexels  = GetPrivateProfileIntA("Graphics_Sound", "SkyCloudTexels", 0, iniPath.c_str()) != 0;
@@ -970,7 +970,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptM2MatrixSlotSse2 = GetPrivateProfileIntA("Graphics_Sound", "M2MatrixSlotSse2", 1, iniPath.c_str()) != 0;
         g_settings.OptM2BatchMatrixSse2 = GetPrivateProfileIntA("Graphics_Sound", "M2BatchMatrixSse2", 1, iniPath.c_str()) != 0;
         g_settings.OptAnimScalarTrack = GetPrivateProfileIntA("Graphics_Sound", "AnimScalarTrack", 1, iniPath.c_str()) != 0;
-        g_settings.OptAnimSplineTrack = GetPrivateProfileIntA("Graphics_Sound", "AnimSplineTrack", 0, iniPath.c_str()) != 0;
+        g_settings.OptAnimSplineTrack = GetPrivateProfileIntA("Graphics_Sound", "AnimSplineTrack", 1, iniPath.c_str()) != 0;
         g_settings.OptM2AnimStride = GetPrivateProfileIntA("Graphics_Sound", "M2AnimStride", 0, iniPath.c_str()) != 0;
         g_settings.OptM2AnimReuse  = GetPrivateProfileIntA("Graphics_Sound", "M2AnimReuse", 0, iniPath.c_str()) != 0;
         g_settings.OptLuaAllocCensus = GetPrivateProfileIntA("UI_Lua", "LuaAllocCensus", 0, iniPath.c_str()) != 0;
@@ -990,15 +990,15 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
 
         g_loadedFrom = iniPath;
         g_settings.OptVertexBufferPrealloc = GetPrivateProfileIntA("General", "VertexBufferPrealloc", 0, iniPath.c_str()) != 0;
-        g_settings.OptCollisionRayVerts    = GetPrivateProfileIntA("Graphics_Sound", "CollisionRayVerts", 0, iniPath.c_str()) != 0;
+        g_settings.OptCollisionRayVerts    = GetPrivateProfileIntA("Graphics_Sound", "CollisionRayVerts", 1, iniPath.c_str()) != 0;
         g_settings.OptFmodParamEq          = GetPrivateProfileIntA("Graphics_Sound", "FmodParamEq", 0, iniPath.c_str()) != 0;
         g_settings.OptUIRectSubdivide      = GetPrivateProfileIntA("UI_Lua", "UIRectSubdivide", 0, iniPath.c_str()) != 0;
-        g_settings.OptSceneVisTraverse     = GetPrivateProfileIntA("Graphics_Sound", "SceneVisTraverse", 0, iniPath.c_str()) != 0;
+        g_settings.OptSceneVisTraverse     = GetPrivateProfileIntA("Graphics_Sound", "SceneVisTraverse", 1, iniPath.c_str()) != 0;
         g_settings.OptParticlePhysics      = GetPrivateProfileIntA("Graphics_Sound", "ParticlePhysics", 0, iniPath.c_str()) != 0;
         g_settings.OptCollisionResetVisited = GetPrivateProfileIntA("Graphics_Sound", "CollisionResetVisited", 1, iniPath.c_str()) != 0;
-        g_settings.OptUIStrataCompact      = GetPrivateProfileIntA("UI_Lua", "UIStrataCompact", 0, iniPath.c_str()) != 0;
-        g_settings.OptDbcFastRle           = GetPrivateProfileIntA("General", "DbcFastRle", 0, iniPath.c_str()) != 0;
-        g_settings.OptUIFrameRemove        = GetPrivateProfileIntA("UI_Lua", "UIFrameRemove", 0, iniPath.c_str()) != 0;
+        g_settings.OptUIStrataCompact      = GetPrivateProfileIntA("UI_Lua", "UIStrataCompact", 1, iniPath.c_str()) != 0;
+        g_settings.OptDbcFastRle           = GetPrivateProfileIntA("General", "DbcFastRle", 1, iniPath.c_str()) != 0;
+        g_settings.OptUIFrameRemove        = GetPrivateProfileIntA("UI_Lua", "UIFrameRemove", 1, iniPath.c_str()) != 0;
         g_settings.OptM2BatchCmpTransparent = GetPrivateProfileIntA("Graphics_Sound", "M2BatchCmpTransparent", 1, iniPath.c_str()) != 0;
         g_settings.OptM2BatchCmpSolid       = GetPrivateProfileIntA("Graphics_Sound", "M2BatchCmpSolid", 1, iniPath.c_str()) != 0;
         g_settings.OptParticleQuad         = GetPrivateProfileIntA("Graphics_Sound", "ParticleQuad", 0, iniPath.c_str()) != 0;
@@ -1011,7 +1011,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptGrassParallel        = GetPrivateProfileIntA("Graphics_Sound", "GrassParallel", 0, iniPath.c_str()) != 0;
         g_settings.OptTerrainVertexFast    = GetPrivateProfileIntA("Graphics_Sound", "TerrainVertexFast", 0, iniPath.c_str()) != 0;
         g_settings.OptParticleFillFast     = GetPrivateProfileIntA("Graphics_Sound", "ParticleFillFast", 0, iniPath.c_str()) != 0;
-        g_settings.OptRibbonEdgeLoop       = GetPrivateProfileIntA("Graphics_Sound", "RibbonEdgeLoop", 0, iniPath.c_str()) != 0;
+        g_settings.OptRibbonEdgeLoop       = GetPrivateProfileIntA("Graphics_Sound", "RibbonEdgeLoop", 1, iniPath.c_str()) != 0;
         g_settings.OptBoneTrackPrefetch    = GetPrivateProfileIntA("Graphics_Sound", "BoneTrackPrefetch", 1, iniPath.c_str()) != 0;
         g_settings.OptBatchChainPrefetch   = GetPrivateProfileIntA("Graphics_Sound", "BatchChainPrefetch", 1, iniPath.c_str()) != 0;
         g_settings.OptParticleLoopPrefetch = GetPrivateProfileIntA("Graphics_Sound", "ParticleLoopPrefetch", 0, iniPath.c_str()) != 0;
@@ -1019,9 +1019,9 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptHorizonTestAABB      = GetPrivateProfileIntA("Graphics_Sound", "HorizonTestAABB", 1, iniPath.c_str()) != 0;
         g_settings.OptM2SkinProjection     = GetPrivateProfileIntA("Graphics_Sound", "M2SkinProjection", 0, iniPath.c_str()) != 0;
         g_settings.OptSStrHashFast         = GetPrivateProfileIntA("General", "SStrHashFast", 1, iniPath.c_str()) != 0;
-        g_settings.OptReverbClearFast      = GetPrivateProfileIntA("Graphics_Sound", "ReverbClearFast", 0, iniPath.c_str()) != 0;
+        g_settings.OptReverbClearFast      = GetPrivateProfileIntA("Graphics_Sound", "ReverbClearFast", 1, iniPath.c_str()) != 0;
         g_settings.OptUILayoutRectFast     = GetPrivateProfileIntA("UI_Lua", "UILayoutRectFast", 1, iniPath.c_str()) != 0;
-        g_settings.OptUIStrataOverlapFast  = GetPrivateProfileIntA("UI_Lua", "UIStrataOverlapFast", 0, iniPath.c_str()) != 0;
+        g_settings.OptUIStrataOverlapFast  = GetPrivateProfileIntA("UI_Lua", "UIStrataOverlapFast", 1, iniPath.c_str()) != 0;
         g_settings.OptParticleIntegrateFast = GetPrivateProfileIntA("Graphics_Sound", "ParticleIntegrateFast", 1, iniPath.c_str()) != 0;
         g_settings.OptFastSinCos            = GetPrivateProfileIntA("Graphics_Sound", "FastSinCos", 1, iniPath.c_str()) != 0;
         g_settings.OptM2BatchCmpTop         = GetPrivateProfileIntA("Graphics_Sound", "M2BatchCmpTop", 1, iniPath.c_str()) != 0;
@@ -1069,7 +1069,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptUIAnimUpdateFast     = GetPrivateProfileIntA("UI_Lua", "UIAnimUpdateFast", 1, iniPath.c_str()) != 0;
         g_settings.OptGxDeviceTextureFast  = GetPrivateProfileIntA("Graphics_Sound", "GxDeviceTextureFast", 0, iniPath.c_str()) != 0;
         g_settings.OptUIRenderCoordFast    = GetPrivateProfileIntA("UI_Lua", "UIRenderCoordFast", 1, iniPath.c_str()) != 0;
-        g_settings.OptGxTextureWrapFast    = GetPrivateProfileIntA("Graphics_Sound", "GxTextureWrapFast", 0, iniPath.c_str()) != 0;
+        g_settings.OptGxTextureWrapFast    = GetPrivateProfileIntA("Graphics_Sound", "GxTextureWrapFast", 1, iniPath.c_str()) != 0;
         g_settings.OptUIAnchorCheckFast    = GetPrivateProfileIntA("UI_Lua", "UIAnchorCheckFast", 1, iniPath.c_str()) != 0;
         g_settings.OptFogStateDedup        = GetPrivateProfileIntA("Graphics_Sound", "FogStateDedup", 1, iniPath.c_str()) != 0;
         g_settings.OptLuaFuncBoundsFast    = GetPrivateProfileIntA("UI_Lua", "LuaFuncBoundsFast", 1, iniPath.c_str()) != 0;

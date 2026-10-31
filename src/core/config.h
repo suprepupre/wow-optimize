@@ -507,7 +507,7 @@ namespace Config {
         // Vectorized color unpacking (sub_984C90 and sub_982970) and vector
         // dominant axis calculation (sub_9829B0). Converts packed BGRA/BGR bytes
         // into normalized floats using SSE2, and evaluates dominant axis via bitwise fabs.
-        bool OptColorUnpack = false;
+        bool OptColorUnpack = true;
         // The bone rotation track (sub_828680), run once per animated bone per
         // frame from the largest entry in the main-thread profile. Keyframes are
         // four uint16 expanded as v * K - 1.0, and x86 has no register path from
@@ -551,7 +551,7 @@ namespace Config {
         // World visibility traversal: replaces terrain cell AABB overlap and
         // candidate object distance culling in sub_7BCC00 and sub_7BCF20 with
         // SSE2 vector operations, eliminating serialized x87 status-word stalls.
-        bool OptWorldVisTraverse = false;
+        bool OptWorldVisTraverse = true;
         // UI strata frame sorting and draw: caches sorted frame indices across
         // frames when UI frame count and generation stay unchanged in sub_47AE20,
         // avoiding repeated std::sort comparator calls on every rendered frame.
@@ -563,7 +563,7 @@ namespace Config {
         // The shader constant shadow compare: one packed compare a register in place
         // of four x87 compares. No arithmetic in it, so the bits are the same by
         // construction; compared against the client per call before it answers.
-        bool OptShaderConstDedup = false;
+        bool OptShaderConstDedup = true;
         // The colour block inside the M2 batch state setup: three clamps and three
         // converts with no x87 mode change. This one replaces client code by writing
         // into it rather than by a hook, so it verifies before it patches.
@@ -680,7 +680,7 @@ namespace Config {
         bool OptAnimScalarTrack = true;
         // Hardware double-precision SSE2 rewrite of the M2 3D vector and scalar
         // cubic spline animation track evaluators (sub_82B460 and sub_82B8A0).
-        bool OptAnimSplineTrack = false;
+        bool OptAnimSplineTrack = true;
         // Holds a distant model's skeleton for a frame by taking the
         // client's own no-bones branch out of the bone loop. The tail still
         // runs, so materials and attachments keep animating.
@@ -718,15 +718,15 @@ namespace Config {
         bool OptVertexBufferPrealloc = false;
 
         // 5 Colossal Engine Optimizations
-        bool OptCollisionRayVerts = false;
+        bool OptCollisionRayVerts = true;
         bool OptFmodParamEq = false;
         bool OptUIRectSubdivide = false;
-        bool OptSceneVisTraverse = false;
+        bool OptSceneVisTraverse = true;
         bool OptParticlePhysics = false;
         bool OptCollisionResetVisited = true;
-        bool OptUIStrataCompact = false;
-        bool OptDbcFastRle = false;
-        bool OptUIFrameRemove = false;
+        bool OptUIStrataCompact = true;
+        bool OptDbcFastRle = true;
+        bool OptUIFrameRemove = true;
         bool OptM2BatchCmpTransparent = true;
         bool OptM2BatchCmpSolid = true;
         bool OptParticleQuad = false;
@@ -739,7 +739,7 @@ namespace Config {
         bool OptGrassParallel = false;
         bool OptTerrainVertexFast = false;
         bool OptParticleFillFast = false;
-        bool OptRibbonEdgeLoop = false;
+        bool OptRibbonEdgeLoop = true;
         bool OptBoneTrackPrefetch = true;
         bool OptBatchChainPrefetch = true;
         bool OptParticleLoopPrefetch = false;
@@ -747,9 +747,9 @@ namespace Config {
         bool OptHorizonTestAABB = true;
         bool OptM2SkinProjection = false;
         bool OptSStrHashFast = true;
-        bool OptReverbClearFast = false;
+        bool OptReverbClearFast = true;
         bool OptUILayoutRectFast = true;
-        bool OptUIStrataOverlapFast = false;
+        bool OptUIStrataOverlapFast = true;
         bool OptParticleIntegrateFast = true;
         bool OptFastSinCos = true;
         bool OptM2BatchCmpTop = true;
@@ -796,7 +796,7 @@ namespace Config {
         bool OptUIAnimUpdateFast = true;
         bool OptGxDeviceTextureFast = false;
         bool OptUIRenderCoordFast = true;
-        bool OptGxTextureWrapFast = false;
+        bool OptGxTextureWrapFast = true;
         bool OptUIAnchorCheckFast = true;
         bool OptFogStateDedup = true;
         bool OptLuaFuncBoundsFast = true;
