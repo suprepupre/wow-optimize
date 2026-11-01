@@ -223,20 +223,29 @@ void* __stdcall Hooked_WowAlloc(int size, int a2, DWORD exitCode, char flags) {
     NoteAllocSize((unsigned)size);
 
     unsigned rounded = ((unsigned)size + 7u) & 0xFFFFFFF8u;
-    void* p = (flags & 8) ? g_crt_calloc(1, rounded) : g_crt_malloc(rounded);
+    void* p = nullptr;
+    __try {
+        p = (flags & 8) ? g_crt_calloc(1, rounded) : g_crt_malloc(rounded);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        p = nullptr;
+    }
     if (p) {
         if (AllocTagCensus::g_on) AllocTagCensus::OnAlloc(p, rounded, (const char*)(uintptr_t)a2, exitCode);
         return p;
     }
 
-    // Out of memory: attempt emergency shedding and heap compaction before giving up.
+    // Out of memory or heap corruption: attempt emergency shedding and heap compaction before giving up.
     static thread_local bool s_inEmergency = false;
     if (!s_inEmergency) {
         s_inEmergency = true;
         PerformEmergencyOomRecovery(rounded, (const char*)(uintptr_t)a2, exitCode);
 
-        // Retry allocation from CRT heap
-        p = (flags & 8) ? g_crt_calloc(1, rounded) : g_crt_malloc(rounded);
+        // Retry allocation from CRT heap inside SEH
+        __try {
+            p = (flags & 8) ? g_crt_calloc(1, rounded) : g_crt_malloc(rounded);
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            p = nullptr;
+        }
         s_inEmergency = false;
 
         if (p) {
@@ -247,12 +256,16 @@ void* __stdcall Hooked_WowAlloc(int size, int a2, DWORD exitCode, char flags) {
         }
     }
 
-    // Emergency rescue: if CRT heap allocation returned NULL (e.g. heap fragmentation,
-    // lookaside list corruption from foreign injectors/morphers, or OOM), allocate via mimalloc!
-    // Hooked_CrtFree already checks mi_is_in_heap_region(block) and safely calls mi_free(),
+    // Emergency rescue: if CRT heap allocation returned NULL or threw an access violation
+    // (e.g. heap fragmentation, lookaside list corruption from foreign injectors/morphers, or OOM),
+    // allocate via mimalloc! Hooked_CrtFree already checks mi_is_in_heap_region(block) and safely calls mi_free(),
     // completely bypassing CRT heap corruption and preventing fatal crash dialogs (such as
     // WardenClient.cpp:551 "Requested 2032 bytes of memory").
-    p = (flags & 8) ? mi_calloc(1, rounded) : mi_malloc(rounded);
+    __try {
+        p = (flags & 8) ? mi_calloc(1, rounded) : mi_malloc(rounded);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        p = nullptr;
+    }
     if (p) {
         Log("[OOM] CRT heap allocation failed for %u bytes (caller=%s, code=%u). Rescued with mimalloc (%p) - fatal crash prevented!",
             rounded, (const char*)(uintptr_t)a2, exitCode, p);

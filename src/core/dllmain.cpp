@@ -2177,8 +2177,13 @@ static recalloc_fn orig_recalloc = nullptr;
 
 static void __cdecl hooked_free(void* ptr) {
     if (!ptr) return;
-    if (mi_is_in_heap_region(ptr)) mi_free(ptr);
-    else orig_free(ptr);
+    if (mi_is_in_heap_region(ptr)) {
+        mi_free(ptr);
+    } else {
+        __try {
+            orig_free(ptr);
+        } __except (EXCEPTION_EXECUTE_HANDLER) {}
+    }
 }
 
 static void* __cdecl hooked_malloc(size_t size) {
@@ -2190,7 +2195,21 @@ static void* __cdecl hooked_malloc(size_t size) {
             mi_free(p);                                // never expose a >2GB block
         }
     }
-    return orig_malloc(size);
+    void* p = nullptr;
+    __try {
+        p = orig_malloc(size);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        p = nullptr;
+    }
+    if (!p) {
+        // CRT heap allocation failed or crashed due to external heap corruption. Rescue via mimalloc!
+        p = mi_malloc(size);
+        if (p && (uintptr_t)p >= 0x80000000) {
+            mi_free(p);
+            p = nullptr;
+        }
+    }
+    return p;
 }
 
 static void* __cdecl hooked_calloc(size_t count, size_t size) {
@@ -2204,14 +2223,50 @@ static void* __cdecl hooked_calloc(size_t count, size_t size) {
             mi_free(p);
         }
     }
-    return orig_calloc(count, size);
+    void* p = nullptr;
+    __try {
+        p = orig_calloc(count, size);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        p = nullptr;
+    }
+    if (!p) {
+        p = mi_calloc(count, size);
+        if (p && (uintptr_t)p >= 0x80000000) {
+            mi_free(p);
+            p = nullptr;
+        }
+    }
+    return p;
 }
 
 static void* __cdecl hooked_realloc(void* ptr, size_t size) {
     if (!ptr) return hooked_malloc(size);
     if (size == 0) { hooked_free(ptr); return nullptr; }
     if (mi_is_in_heap_region(ptr)) return mi_realloc(ptr, size);
-    return orig_realloc(ptr, size);
+    void* p = nullptr;
+    __try {
+        p = orig_realloc(ptr, size);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        p = nullptr;
+    }
+    if (!p) {
+        p = mi_malloc(size);
+        if (p) {
+            if ((uintptr_t)p >= 0x80000000) {
+                mi_free(p);
+                p = nullptr;
+            } else {
+                size_t oldSize = orig_msize ? orig_msize(ptr) : 0;
+                size_t copySize = (oldSize > 0 && oldSize < size) ? oldSize : size;
+                if (copySize > 0) {
+                    __try {
+                        memcpy(p, ptr, copySize);
+                    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+                }
+            }
+        }
+    }
+    return p;
 }
 
 static size_t __cdecl hooked_msize(void* ptr) {
@@ -2225,7 +2280,31 @@ static void* __cdecl hooked_recalloc(void* ptr, size_t count, size_t size) {
     if (!ptr) return hooked_calloc(count, size);
     if (size == 0) { hooked_free(ptr); return nullptr; }
     if (mi_is_in_heap_region(ptr)) return mi_recalloc(ptr, count, size);
-    return orig_recalloc(ptr, count, size);
+    void* p = nullptr;
+    __try {
+        p = orig_recalloc(ptr, count, size);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        p = nullptr;
+    }
+    if (!p) {
+        size_t total = count * size;
+        p = mi_calloc(count, size);
+        if (p) {
+            if ((uintptr_t)p >= 0x80000000) {
+                mi_free(p);
+                p = nullptr;
+            } else {
+                size_t oldSize = orig_msize ? orig_msize(ptr) : 0;
+                size_t copySize = (oldSize > 0 && oldSize < total) ? oldSize : total;
+                if (copySize > 0) {
+                    __try {
+                        memcpy(p, ptr, copySize);
+                    } __except (EXCEPTION_EXECUTE_HANDLER) {}
+                }
+            }
+        }
+    }
+    return p;
 }
 
 // Create all six trampolines first (CreateHook does not redirect), then queue +
