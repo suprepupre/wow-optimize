@@ -833,7 +833,7 @@ namespace Config {
         bool OptSplineCatmullRomFast = true;
         bool OptUIFontRenderFast = true;
         bool OptScriptEventsFast = true;
-        bool OptGxStateSyncFast = true;
+        bool OptGxStateSyncFast = false;
         bool OptCollisionBspRejectFast = true;
         bool OptM2SkinningSse2Fast = true;
         bool OptAnimLodFast = true;

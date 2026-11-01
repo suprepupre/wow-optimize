@@ -159,36 +159,10 @@ bool SelfTest() {
 } // namespace
 
 bool Init() {
-    if (!Config::g_settings.OptGxStateSyncFast) {
-        return true;
-    }
-
-    if (!SelfTest()) {
-        Log("[GxStateSyncFast] Startup self-test failed; hook aborted.");
-        return false;
-    }
-
-    if (memcmp(reinterpret_cast<const void*>(kTarget), kExpectedPrologue, sizeof(kExpectedPrologue)) != 0) {
-        Log("[GxStateSyncFast] Prologue mismatch at 0x%08X; hook aborted.", kTarget);
-        return false;
-    }
-
-    MH_STATUS st = WineSafe_CreateHook(reinterpret_cast<void*>(kTarget),
-                                       reinterpret_cast<void*>(&Hooked_IRsSync),
-                                       reinterpret_cast<void**>(&orig_IRsSync));
-    if (st != MH_OK) {
-        Log("[GxStateSyncFast] WineSafe_CreateHook failed (status=%d).", static_cast<int>(st));
-        return false;
-    }
-
-    st = WO_EnableHook(reinterpret_cast<void*>(kTarget));
-    if (st != MH_OK) {
-        Log("[GxStateSyncFast] WO_EnableHook failed (status=%d).", static_cast<int>(st));
-        return false;
-    }
-
-    g_installed = true;
-    Log("[GxStateSyncFast] Hook installed at 0x%08X (CGxDevice::IRsSync).", kTarget);
+    // Permanently retired: CGxDevice::IRsSync (0x00685B50) is only 62 bytes and already optimal.
+    // Detouring it causes D3D9 state machine desync and NVIDIA/driver Present hangs with external
+    // overlay/morpher vtables.
+    Log("[GxStateSyncFast] DISABLED (permanently retired for rendering stability)");
     return true;
 }
 

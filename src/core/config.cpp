@@ -1105,7 +1105,7 @@ static const int kBoolSettingCount = (int)(sizeof(kBoolSettings) / sizeof(kBoolS
         g_settings.OptSplineCatmullRomFast = GetPrivateProfileIntA("Graphics_Sound", "SplineCatmullRomFast", 1, iniPath.c_str()) != 0;
         g_settings.OptUIFontRenderFast = GetPrivateProfileIntA("Graphics_Sound", "UIFontRenderFast", 1, iniPath.c_str()) != 0;
         g_settings.OptScriptEventsFast = GetPrivateProfileIntA("Combat_Net", "ScriptEventsFast", 1, iniPath.c_str()) != 0;
-        g_settings.OptGxStateSyncFast = GetPrivateProfileIntA("Graphics_Sound", "GxStateSyncFast", 1, iniPath.c_str()) != 0;
+        g_settings.OptGxStateSyncFast = GetPrivateProfileIntA("Graphics_Sound", "GxStateSyncFast", 0, iniPath.c_str()) != 0;
         g_settings.OptCollisionBspRejectFast = GetPrivateProfileIntA("Graphics_Sound", "CollisionBspRejectFast", 1, iniPath.c_str()) != 0;
         g_settings.OptM2SkinningSse2Fast = GetPrivateProfileIntA("Graphics_Sound", "M2SkinningSse2Fast", 1, iniPath.c_str()) != 0;
         g_settings.OptAnimLodFast = GetPrivateProfileIntA("Graphics_Sound", "AnimLodFast", 1, iniPath.c_str()) != 0;
