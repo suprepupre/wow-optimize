@@ -249,6 +249,11 @@ bool BytesMatch(uintptr_t addr, const unsigned char* want, size_t n) {
 }  // namespace
 
 bool Init() {
+    Log("[ShaderConstDedup] DISABLED (permanently retired to prevent shader constant desync and flickering).");
+    return true;
+}
+
+bool Init_Old() {
     if (!Config::g_settings.OptShaderConstDedup) return true;
 
     if (!BytesMatch(kTarget, kPrologue, sizeof(kPrologue))) {

@@ -119,7 +119,7 @@ ComputeTexMatrices_fn orig_ComputeTexMatrices = nullptr;
 
 bool g_installed = false;
 
-bool g_dead_affine_inverse    = false;
+bool g_dead_affine_inverse    = true; // Retired by default (uses client affine inverse)
 bool g_dead_rotate_z          = false;
 bool g_dead_rotate_x          = false;
 bool g_dead_rotate_y          = false;

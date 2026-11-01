@@ -148,6 +148,11 @@ __declspec(safebuffers) static unsigned int __fastcall Hook_sub_685D40(
 } // anonymous namespace
 
 bool Init() {
+    Log("[GxTextureWrapFast] DISABLED (permanently retired to prevent sampler wrap desync and flickering).");
+    return true;
+}
+
+bool Init_Old() {
     if (!Config::g_settings.OptGxTextureWrapFast) {
         Log("[GxTextureWrapFast] not active: switch GxTextureWrapFast is off");
         return false;

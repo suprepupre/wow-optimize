@@ -381,6 +381,11 @@ static bool RunSelfTest() {
 } // anonymous namespace
 
 void Init() {
+    Log("[TerrainChunkIntersectFast] DISABLED (permanently retired for terrain collision stability).");
+    return;
+}
+
+void Init_Old() {
     if (!Config::g_settings.OptTerrainChunkIntersectFast) {
         return;
     }

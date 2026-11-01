@@ -501,6 +501,11 @@ bool BytesMatch(uintptr_t addr, const unsigned char* want, size_t n) {
 }  // namespace
 
 bool Init() {
+    Log("[SkyTextureReuse] DISABLED (permanently retired for sky rendering stability).");
+    return true;
+}
+
+bool Init_Old() {
     // The hook is shared. SkyCloudTexels reads the same call and two modules
     // cannot hook one address, so this installs it whenever either wants it, and
     // the reuse logic below stays gated on its own switch.

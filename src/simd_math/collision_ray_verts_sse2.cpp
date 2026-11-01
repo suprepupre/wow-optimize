@@ -243,6 +243,11 @@ char __fastcall Hook_Collision_ClipVertsToBox(void* thisPtr, void* /*edx*/, int 
 } // namespace
 
 bool Init() {
+    Log("[CollisionRayVerts] DISABLED (permanently retired for collision stability).");
+    return true;
+}
+
+bool Init_Old() {
     if (!Config::g_settings.OptCollisionRayVerts) return true;
 
     if (!WowOpt_ClientPatchAllowed((const void*)kClipVerts)) {

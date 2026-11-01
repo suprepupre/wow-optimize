@@ -563,7 +563,7 @@ namespace Config {
         // The shader constant shadow compare: one packed compare a register in place
         // of four x87 compares. No arithmetic in it, so the bits are the same by
         // construction; compared against the client per call before it answers.
-        bool OptShaderConstDedup = true;
+        bool OptShaderConstDedup = false;
         // The colour block inside the M2 batch state setup: three clamps and three
         // converts with no x87 mode change. This one replaces client code by writing
         // into it rather than by a hook, so it verifies before it patches.
@@ -718,7 +718,7 @@ namespace Config {
         bool OptVertexBufferPrealloc = false;
 
         // 5 Colossal Engine Optimizations
-        bool OptCollisionRayVerts = true;
+        bool OptCollisionRayVerts = false;
         bool OptFmodParamEq = true;
         bool OptUIRectSubdivide = true;
         bool OptSceneVisTraverse = true;
@@ -779,7 +779,7 @@ namespace Config {
         bool OptServerSyncCompat = false;
         bool OptSoundGroupGuard = false;
         bool OptWmoGroupBounds = true;
-        bool OptTextureGetGxTexFast = true;
+        bool OptTextureGetGxTexFast = false;
         bool OptSceneAttachFast = true;
         bool OptUiTextureVertexFast = true;
         bool OptSceneQueryCellFast = true;
@@ -796,7 +796,7 @@ namespace Config {
         bool OptUIAnimUpdateFast = true;
         bool OptGxDeviceTextureFast = false;
         bool OptUIRenderCoordFast = true;
-        bool OptGxTextureWrapFast = true;
+        bool OptGxTextureWrapFast = false;
         bool OptUIAnchorCheckFast = true;
         bool OptFogStateDedup = true;
         bool OptLuaFuncBoundsFast = true;
@@ -815,7 +815,7 @@ namespace Config {
         bool OptTransformDirectionFast = true;
         bool OptM2BoneBlendFast = true;
         bool OptTrigApproxFast = true;
-        bool OptGxBlitFast = true;
+        bool OptGxBlitFast = false;
         bool OptInsideFrustumFast = true;
         bool OptAaBoxOpsFast = true;
         bool OptM2LightingMatchFast = true;
@@ -827,18 +827,18 @@ namespace Config {
         bool OptMat33QuatOpsFast = true;
         bool OptAaBoxMultiOpsFast = true;
         bool OptMat44AffineOpsFast = true;
-        bool OptTerrainChunkIntersectFast = true;
-        bool OptCollisionClipVertsBox = true;
+        bool OptTerrainChunkIntersectFast = false;
+        bool OptCollisionClipVertsBox = false;
         bool OptTerrainAlphaUnpackFast = true;
         bool OptSplineCatmullRomFast = true;
         bool OptUIFontRenderFast = true;
         bool OptScriptEventsFast = true;
         bool OptGxStateSyncFast = false;
-        bool OptCollisionBspRejectFast = true;
+        bool OptCollisionBspRejectFast = false;
         bool OptM2SkinningSse2Fast = true;
         bool OptAnimLodFast = true;
         bool OptUIFrameCullFast = true;
-        bool OptTextureStreamFast = true;
+        bool OptTextureStreamFast = false;
         bool OptHeapSizeFast = true;
         bool OptMpqInflateFast = false;
         bool OptAsyncPollFast = true;

@@ -370,6 +370,11 @@ bool BytesMatch(uintptr_t addr, const unsigned char* want, int n) {
 }  // namespace
 
 bool Init() {
+    Log("[CollisionClip] DISABLED (permanently retired for collision stability).");
+    return true;
+}
+
+bool Init_Old() {
     if (!Config::g_settings.OptCollisionClipVertsBox) return true;
 
     if (!BytesMatch(kTarget, kPrologue, sizeof(kPrologue))) {

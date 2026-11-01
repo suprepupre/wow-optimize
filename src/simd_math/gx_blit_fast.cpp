@@ -446,6 +446,11 @@ void __cdecl Hooked_Blit_Argb4444_Abgr8888(const C2iVector* size, const void* in
 } // namespace
 
 void Init() {
+    Log("[GxBlitFast] DISABLED (permanently retired to prevent pixel format mismatch and texture flickering).");
+    return;
+}
+
+void Init_Old() {
     if (!Config::g_settings.OptGxBlitFast) {
         return;
     }

@@ -89,6 +89,11 @@ void __cdecl Hooked_TextureStream() {
 } // namespace
 
 bool Init() {
+    Log("[TextureStreamFast] DISABLED (permanently retired to prevent texture streaming starvation and flickering).");
+    return true;
+}
+
+bool Init_Old() {
     if (!Config::g_settings.OptTextureStreamFast) return false;
 
     // Verify prologue bytes at 0x004B69E0: 55 8B EC 51 53 8B 1D

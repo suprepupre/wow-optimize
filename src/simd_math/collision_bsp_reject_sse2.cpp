@@ -230,6 +230,11 @@ char __fastcall Hooked_Sub7C6790(void* self, void* dummy_edx, int a2, float a3) 
 } // namespace
 
 bool Init() {
+    Log("[CollisionBspRejectSSE2] DISABLED (permanently retired to prevent WMO floor collision drops).");
+    return true;
+}
+
+bool Init_Old() {
     if (!Config::g_settings.OptCollisionBspRejectFast) return true;
 
     if (memcmp(reinterpret_cast<const void*>(kTarget), kExpectedPrologue, sizeof(kExpectedPrologue)) != 0) {
