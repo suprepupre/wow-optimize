@@ -747,6 +747,7 @@ MIT License - use, modify, and distribute freely.
 
 | Project | What it does |
 |---|---|
+| [WowClient64](https://github.com/suprepupre/64-Releases) | Native 64-bit WoW 3.3.5a client with Native Vulkan, D3D11, D3D9, built-in updater, and engine optimizations |
 | [LuaBoost](https://github.com/suprepupre/LuaBoost) | Addon-side GC control, loading-screen helpers, shared APIs for addon authors |
 | [WA_SafeGuard](https://github.com/suprepupre/WA_SafeGuard) | Backs up WeakAuras so a forced disconnect cannot wipe your auras |
 | [DefileAlert](https://github.com/suprepupre/DefileAlert) | Instant Defile target callout for the Lich King encounter |
