@@ -1,7 +1,8 @@
 > [!CAUTION]
-> **Do not use this on Warmane.** Their anti-cheat flags performance injectors and
-> memory optimization tools as illegal software regardless of intent, and the
-> result is a permanent ban on your account.
+> **Do not use this on Warmane or ChromieCraft.** Their anti-cheat systems flag
+> performance injectors / Lua runtime hooks as illegal software regardless of
+> intent, resulting in an automatic account suspension or permanent ban. Remove
+> the DLL before logging in on either server.
 
 # wow_optimize
 
